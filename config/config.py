@@ -49,8 +49,14 @@ class Config:
     
     def __post_init__(self):
         """Post-initialization setup"""
-        # Allow overriding dataset path via environment variable (useful for notebooks/containers)
-        self.DATASET_PATH = os.environ.get('DATASET_PATH', self.DATASET_PATH)
+        # Priority 1: Environment variable
+        if 'DATASET_PATH' in os.environ:
+            self.DATASET_PATH = os.environ['DATASET_PATH']
+        # Priority 2: Local dataset folder (preferred if it exists)
+        elif os.path.exists('dataset/garbage_classification'):
+            self.DATASET_PATH = os.path.abspath('dataset/garbage_classification')
+        # Priority 3: Use default (may be kagglehub cache or other)
+        
         if self.WASTE_CLASSES is None:
             self.WASTE_CLASSES = [
                 'battery', 'biological', 'brown-glass', 'cardboard', 
@@ -80,3 +86,4 @@ class Config:
 
 # Default configuration instance
 config = Config()
+
