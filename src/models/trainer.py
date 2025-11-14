@@ -31,11 +31,12 @@ class Trainer:
         self.device = device
         self.learning_rate = learning_rate
         
-        # Initialize optimizer
+        # Initialize optimizer using only parameters that require gradients
+        trainable_params = [p for p in model.parameters() if p.requires_grad]
         if optimizer_type == 'adam':
-            self.optimizer = Adam(model.parameters(), lr=learning_rate)
+            self.optimizer = Adam(trainable_params, lr=learning_rate)
         else:
-            self.optimizer = SGD(model.parameters(), lr=learning_rate, momentum=0.9)
+            self.optimizer = SGD(trainable_params, lr=learning_rate, momentum=0.9)
         
         # Loss function
         self.criterion = nn.CrossEntropyLoss()

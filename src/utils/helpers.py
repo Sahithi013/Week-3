@@ -55,11 +55,18 @@ def plot_training_history(history: Dict, save_path: str = None):
         history: Dictionary with training metrics
         save_path: Path to save figure
     """
+    # Check if history has data
+    if not history or all(len(v) == 0 for v in history.values()):
+        print("Warning: No training history data to plot. Training may not have completed.")
+        return
+    
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5))
     
     # Loss
-    ax1.plot(history['train_loss'], label='Train Loss', linewidth=2)
-    ax1.plot(history['val_loss'], label='Val Loss', linewidth=2)
+    if history.get('train_loss'):
+        ax1.plot(history['train_loss'], label='Train Loss', linewidth=2)
+    if history.get('val_loss'):
+        ax1.plot(history['val_loss'], label='Val Loss', linewidth=2)
     ax1.set_xlabel('Epoch')
     ax1.set_ylabel('Loss')
     ax1.set_title('Training and Validation Loss')
@@ -67,8 +74,10 @@ def plot_training_history(history: Dict, save_path: str = None):
     ax1.grid(True, alpha=0.3)
     
     # Accuracy
-    ax2.plot(history['train_acc'], label='Train Accuracy', linewidth=2)
-    ax2.plot(history['val_acc'], label='Val Accuracy', linewidth=2)
+    if history.get('train_acc'):
+        ax2.plot(history['train_acc'], label='Train Accuracy', linewidth=2)
+    if history.get('val_acc'):
+        ax2.plot(history['val_acc'], label='Val Accuracy', linewidth=2)
     ax2.set_xlabel('Epoch')
     ax2.set_ylabel('Accuracy (%)')
     ax2.set_title('Training and Validation Accuracy')
@@ -78,7 +87,9 @@ def plot_training_history(history: Dict, save_path: str = None):
     plt.tight_layout()
     
     if save_path:
+        os.makedirs(os.path.dirname(save_path) or '.', exist_ok=True)
         plt.savefig(save_path, dpi=300, bbox_inches='tight')
+        print(f"Plot saved to {save_path}")
     
     plt.show()
 

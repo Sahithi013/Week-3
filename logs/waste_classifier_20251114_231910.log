@@ -1,0 +1,15 @@
+2025-11-14 23:19:10,494 - waste_classifier - INFO - Starting Waste Classification Training
+2025-11-14 23:19:10,496 - waste_classifier - INFO - Configuration: {'dataset_path': 'C:\\Users\\sahit\\Downloads\\Waste_Classification\\datasets\\garbage_classification', 'image_size': 128, 'batch_size': 32, 'num_epochs': 1, 'learning_rate': 0.001, 'model_name': 'mobilenet', 'num_classes': 12, 'optimizer_type': 'adam', 'device': 'cpu'}
+2025-11-14 23:19:10,496 - waste_classifier - INFO - Using device: cpu
+2025-11-14 23:19:10,496 - waste_classifier - INFO - Loading dataset...
+2025-11-14 23:19:10,556 - waste_classifier - INFO - Dataset Statistics: {'total_images': 15515, 'num_classes': 12, 'class_distribution': {'battery': 945, 'biological': 985, 'brown-glass': 607, 'cardboard': 891, 'clothes': 5325, 'green-glass': 629, 'metal': 769, 'paper': 1050, 'plastic': 865, 'shoes': 1977, 'trash': 697, 'white-glass': 775}, 'min_images_per_class': 607, 'max_images_per_class': 5325, 'avg_images_per_class': 1292.9166666666667}
+2025-11-14 23:19:10,640 - waste_classifier - INFO - Train batches: 311, Val batches: 78, Test batches: 97
+2025-11-14 23:19:10,640 - waste_classifier - INFO - Creating mobilenet model with 12 classes...
+2025-11-14 23:19:23,015 - waste_classifier - INFO - Backbone frozen (only classifier head will be trained)
+2025-11-14 23:19:23,022 - waste_classifier - INFO - Starting training...
+2025-11-14 23:21:39,972 - waste_classifier - INFO - Training completed!
+2025-11-14 23:23:15,747 - waste_classifier - INFO - Evaluating on test set...
+2025-11-14 23:24:00,945 - waste_classifier - INFO - Test Accuracy: 0.8257
+2025-11-14 23:24:00,946 - waste_classifier - INFO - Test Precision: 0.8322
+2025-11-14 23:24:00,946 - waste_classifier - INFO - Test Recall: 0.8257
+2025-11-14 23:24:00,946 - waste_classifier - INFO - Test F1-Score: 0.8236

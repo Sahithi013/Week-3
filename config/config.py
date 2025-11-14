@@ -26,7 +26,7 @@ class Config:
     EARLY_STOPPING_PATIENCE: int = 15
     
     # Model
-    MODEL_NAME: str = "resnet50"  # resnet50, efficientnet, mobilenet
+    MODEL_NAME: str = "mobilenet"  # resnet50, efficientnet, mobilenet
     PRETRAINED: bool = True
     NUM_CLASSES: int = 12
     
