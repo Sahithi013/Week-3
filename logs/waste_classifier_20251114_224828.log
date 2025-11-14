@@ -1,0 +1,4 @@
+2025-11-14 22:48:28,401 - waste_classifier - INFO - Starting Waste Classification Training
+2025-11-14 22:48:28,402 - waste_classifier - INFO - Configuration: {'dataset_path': 'C:\\Users\\sahit\\Downloads\\Waste_Classification\\dataset\\garbage_classification', 'image_size': 224, 'batch_size': 16, 'num_epochs': 2, 'learning_rate': 0.001, 'model_name': 'resnet50', 'num_classes': 12, 'optimizer_type': 'adam', 'device': 'cpu'}
+2025-11-14 22:48:28,402 - waste_classifier - INFO - Using device: cpu
+2025-11-14 22:48:28,403 - waste_classifier - INFO - Loading dataset...

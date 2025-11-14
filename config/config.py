@@ -13,7 +13,7 @@ class Config:
     """Configuration for waste classification project"""
     
     # Dataset
-    DATASET_PATH: str = "dataset/garbage_classification"
+    DATASET_PATH: str = "datasets/garbage_classification"
     IMAGE_SIZE: int = 224
     BATCH_SIZE: int = 32
     NUM_WORKERS: int = 2
@@ -50,7 +50,7 @@ class Config:
     def __post_init__(self):
         """Post-initialization setup"""
         # Priority 1: Check local dataset folder first (user-downloaded)
-        local_path = os.path.abspath(os.path.join(os.getcwd(), 'dataset', 'garbage_classification'))
+        local_path = os.path.abspath(os.path.join(os.getcwd(), 'datasets', 'garbage_classification'))
         if os.path.exists(local_path):
             self.DATASET_PATH = local_path
         # Priority 2: Environment variable
