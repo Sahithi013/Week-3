@@ -20,11 +20,6 @@ from src.utils.helpers import (setup_logger, plot_training_history,
                                get_dataset_statistics, print_model_summary)
 from config.config import config
 
-# Override dataset path to use local folder if it exists
-import os
-if os.path.exists('dataset/garbage_classification'):
-    config.DATASET_PATH = os.path.abspath('dataset/garbage_classification')
-
 
 def main(args):
     """Main training function"""

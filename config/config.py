@@ -49,13 +49,16 @@ class Config:
     
     def __post_init__(self):
         """Post-initialization setup"""
-        # Priority 1: Environment variable
-        if 'DATASET_PATH' in os.environ:
+        # Priority 1: Check local dataset folder first (user-downloaded)
+        local_path = os.path.abspath(os.path.join(os.getcwd(), 'dataset', 'garbage_classification'))
+        if os.path.exists(local_path):
+            self.DATASET_PATH = local_path
+        # Priority 2: Environment variable
+        elif 'DATASET_PATH' in os.environ:
             self.DATASET_PATH = os.environ['DATASET_PATH']
-        # Priority 2: Local dataset folder (preferred if it exists)
-        elif os.path.exists('dataset/garbage_classification'):
-            self.DATASET_PATH = os.path.abspath('dataset/garbage_classification')
-        # Priority 3: Use default (may be kagglehub cache or other)
+        # Priority 3: Use whatever is set (may be kagglehub cache or relative path)
+        else:
+            self.DATASET_PATH = os.path.abspath(self.DATASET_PATH)
         
         if self.WASTE_CLASSES is None:
             self.WASTE_CLASSES = [
