@@ -9,8 +9,10 @@ import argparse
 import sys
 from pathlib import Path
 
-# Add project to path
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# Ensure project root is on sys.path so `src` imports work from any CWD
+ROOT = str(Path(__file__).resolve().parent)
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
 
 from src.data.dataloader import DataManager
 from src.models.model import WasteClassificationModel

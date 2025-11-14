@@ -12,8 +12,10 @@ import numpy as np
 from PIL import Image
 import matplotlib.pyplot as plt
 
-# Add project to path
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# Ensure project root is on sys.path so `src` imports work from any CWD
+ROOT = str(Path(__file__).resolve().parent)
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
 # Ensure config is available to the Streamlit app even if model fails to load
 from config.config import config
 
